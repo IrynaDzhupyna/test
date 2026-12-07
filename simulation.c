@@ -6,7 +6,7 @@
 /*   By: irdzhupy <irdzhupy@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:09:26 by irdzhupy          #+#    #+#             */
-/*   Updated: 2026/12/07 17:46:15 by irdzhupy         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:15:16 by irdzhupy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,17 @@ int	init_simulation(int argc, char **argv, t_sim *sim)
 		return (0);
 	if (!init_dongles(sim))
 		return (0);
-	/*if (!init_coders(sim))
+	if (!init_coders(sim))
 		return (0);
 	sim->start_time = 0;
 	sim->stop_sim = false;
 	if (pthread_mutex_init(&sim->sim_state, NULL) != 0)
-		return (0);*/
+		return (0);
 	return (1);
 }
 
 //what is first check or init of all?
-int	run_simulation(t_sim *sim)
+/*int	run_simulation(t_sim *sim)
 {
 	if (sim->arr.number_of_coders == 1)
 	{
@@ -46,4 +46,4 @@ int	run_simulation(t_sim *sim)
 	//while i < number_of_comiles_required
 	//while no ones burnout
 	return (1);
-}
+}*/

@@ -6,7 +6,7 @@
 /*   By: irdzhupy <irdzhupy@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:58:18 by irdzhupy          #+#    #+#             */
-/*   Updated: 2026/12/04 12:37:19 by irdzhupy         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:37:26 by irdzhupy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 typedef struct s_sim	t_sim;
 
@@ -94,5 +95,9 @@ long	get_current_time(void);
 //printing
 void	print_dongles(t_sim *sim);
 void	print_coders(t_sim *sim);
+
+//print.c
+void	print_status(t_coder *coder, char *msg);
+bool	is_stopped(t_sim *sim);
 
 #endif

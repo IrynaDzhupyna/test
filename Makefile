@@ -10,11 +10,12 @@ SRCS = main.c\
        parser.c\
        dongles.c\
        coders.c\
-       utils.c
+       utils.c\
+       print.c
 
 OBJS = $(SRCS:.c=.o)
 
-ARGS = 2 400 100 100 100 2 50 fifo
+ARGS = 1 400 100 100 100 2 50 fifo
 
 all: $(NAME)
 
