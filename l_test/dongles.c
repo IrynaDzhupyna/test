@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dongles.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: irdzhupy <irdzhupy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: idzhup <idzhup@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:46:47 by irdzhupy          #+#    #+#             */
-/*   Updated: 2026/12/09 20:11:53 by irdzhupy         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:57:27 by idzhup           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,24 +45,4 @@ int	init_dongles(t_sim *sim)
 		i++;
 	}
 	return (1);	
-}
-
-int	take_dongles_compile(t_coder *coder)
-{
-	pthread_mutex_lock(&coder->right_dongle->mutex);
-	pthread_mutex_lock(&coder->left_dongle->mutex);
-	if (coder->right_dongle->in_use == false)
-		coder->right_dongle->in_use = true;
-	else
-		return (0);
-	if (coder->left_dongle->in_use == false)
-		coder->left_dongle->in_use = true;
-	else
-		return (0);
-	print_status(coder, "has taken a dongle");
-	print_status(coder, "is compiling");
-	usleep(500);
-	pthread_mutex_unlock(&coder->right_dongle->mutex);
-	pthread_mutex_unlock(&coder->left_dongle->mutex);
-	return (1);
 }
